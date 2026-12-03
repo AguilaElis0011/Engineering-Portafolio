@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuauhtli Barreto · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, technical, confident: a new engineer showing real work
+   IDEA: an engineering drawing sheet with its title block
+   PICTURE: a 3-DOF robotic arm in line art with red dimension marks
+   COLOUR and TYPE: white paper, near-black ink, dimension red #d7261e; IBM Plex Sans / Condensed
+   LAYOUT: framed sheet; large drawing, title block bottom right; projects as drawing sheets */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfa,#121314);--paper:light-dark(#ffffff,#1a1b1d);--ink:light-dark(#141414,#ececea);--mute:light-dark(#5d5f63,#a3a5aa);--line:light-dark(#c9cacd,#3a3c40);--grid:light-dark(#eeeff0,#202225);--red:light-dark(#d7261e,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible,.btn:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500;background:var(--paper)}
+.btn.main{background:var(--ink);color:var(--bg)}.btn:hover{border-color:var(--red)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:17px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:10px 0}nav a:hover{color:var(--red)}
+</style>
+<nav><div class="wrap"><b id="navName">Cuauhtli Elisa Barreto Meza</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.sheet{border:1.5px solid var(--ink);background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;padding:clamp(20px,3vw,40px)}
+.sheet::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+.intro{display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative}
+.intro h1{font-size:clamp(36px,5vw,52px)}
+.intro .role{font-size:19px;color:var(--mute);margin:0}
+.intro p{margin:0;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.draw{position:relative;min-height:360px}
+.draw svg{width:100%;height:100%;display:block}
+.tb{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:auto auto;border:1.5px solid var(--ink);background:var(--paper);font-size:13px}
+.tb span{padding:4px 10px;border:1px solid var(--line)}.tb span:nth-child(odd){color:var(--mute)}
+.arm{stroke-dasharray:1400;stroke-dashoffset:1400;animation:ink 2.4s ease-out .2s forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+@media(max-width:760px){.sheet{grid-template-columns:1fr}.draw{min-height:300px}}
+</style>
+<header class="band"><div class="wrap">
+  <div class="sheet">
+    <div class="intro">
+      <h1 id="heroName">Cuauhtli Elisa Barreto Meza</h1>
+      <p class="role">Engineering graduate, UPIITA – IPN · Robotics, mechanical design &amp; CAD</p>
+      <p>I design parts and assemblies in SolidWorks and take projects from idea to working prototype. Below are my 3-DOF robotic arm design and my undergraduate thesis on controlling a robotic arm with a brain-computer interface.</p>
+      <div class="cta">
+        <a class="btn main" href="https://drive.google.com/drive/folders/1294TFmzqU-IyyA3Wqik6-RQQog4iajHm?usp=sharing" target="_blank" rel="noopener">See the robot design</a>
+        <a class="btn" href="https://drive.google.com/file/d/1BslNpiDGc78bkwpiBtmrxElPDZvdHs8D/view?usp=sharing" target="_blank" rel="noopener">Read my thesis (PDF)</a>
+      </div>
+    </div>
+    <div class="draw" aria-label="Technical drawing of a 3-DOF robotic arm">
+      <svg viewBox="0 0 520 400" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g class="arm" stroke-width="2.2">
+          <path d="M150 330 h150 l20 -14 h-150 z"/><path d="M150 330 v16 h150 v-16 M300 346 l20 -14 v-16"/>
+          <ellipse cx="235" cy="300" rx="44" ry="14"/><path d="M191 300 v-26 M279 300 v-26"/><ellipse cx="235" cy="274" rx="44" ry="14"/>
+          <path d="M212 270 L250 150 L282 160 L248 278"/>
+          <circle cx="266" cy="152" r="22"/><circle cx="266" cy="152" r="8"/>
+          <path d="M270 132 L388 98 L396 124 L280 172"/>
+          <circle cx="392" cy="110" r="16"/><circle cx="392" cy="110" r="5"/>
+          <path d="M402 98 l46 -18 M408 120 l48 -10 M448 80 l14 -6 l6 16 l-12 8 M456 110 l14 2 l-2 18 l-14 -4"/>
+        </g>
+        <g stroke="var(--red)" stroke-width="1.2" fill="var(--red)">
+          <path d="M120 330 V140" fill="none"/><path d="M114 330 h12 M114 140 h12" fill="none"/>
+          <path d="M120 140 l-4 10 h8 z M120 330 l-4 -10 h8 z" stroke="none"/>
+          <path d="M266 64 L392 64" fill="none"/><path d="M266 58 v12 M392 58 v12" fill="none"/>
+          <path d="M266 64 l10 -4 v8 z M392 64 l-10 -4 v8 z" stroke="none"/>
+          <path d="M266 152 l-30 -60" fill="none" stroke-dasharray="4 4"/>
+        </g>
+        <g fill="var(--red)" stroke="none" font-family="IBM Plex Sans Condensed, sans-serif" font-size="14">
+          <text x="80" y="240" transform="rotate(-90 80 240)">h = 190</text>
+          <text x="300" y="54">L2 = 126</text>
+          <text x="196" y="88">J2</text>
+          <text x="268" y="252">J1</text>
+          <text x="404" y="150">J3</text>
+        </g>
+      </svg>
+      <div class="tb"><span>Project</span><span>Robotic arm, 3 DOF</span><span>Software</span><span>SolidWorks</span><span>Sheet</span><span>01 / 02</span></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;margin-bottom:24px}
+.head h2{font-size:clamp(28px,3.4vw,36px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{border:1.5px solid var(--ink);background:var(--paper);display:flex;flex-direction:column}
+.card .no{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 18px;font-size:13px;color:var(--mute)}
+.card .body{padding:20px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:24px}
+.card p{margin:0}
+.card ul{margin:0;padding-left:18px}
+.card .cta{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;border:1px solid var(--line);padding:2px 9px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <div class="head"><h2>Projects</h2><span class="note">Files open in Google Drive.</span></div>
+  <div class="cards">
+    <article class="card">
+      <div class="no"><span>Sheet 01</span><span>Mechanical design · CAD</span></div>
+      <div class="body">
+        <h3>3-DOF robotic arm in SolidWorks</h3>
+        <p>Complete 3D model of a robotic arm with three degrees of freedom: every part designed, assembled and ready for review or manufacturing.</p>
+        <ul>
+          <li>3 degrees of freedom: base rotation, shoulder and elbow</li>
+          <li>Parametric part modeling and full assembly with mates</li>
+          <li>SolidWorks source files available</li>
+        </ul>
+        <div class="tags"><span>SolidWorks</span><span>Robotics</span><span>Mechanical design</span><span>Assemblies</span></div>
+        <div class="cta"><a class="btn main" href="https://drive.google.com/file/d/1dKDU5cBItwjyQugy9dMTQgG0EoOtuWCw/view?usp=drive_link" target="_blank" rel="noopener">View 3D render</a><a class="btn" href="https://drive.google.com/drive/folders/1294TFmzqU-IyyA3Wqik6-RQQog4iajHm?usp=sharing" target="_blank" rel="noopener">SolidWorks part files</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="no"><span>Sheet 02</span><span>Undergraduate thesis</span></div>
+      <div class="body">
+        <h3>Robotic arm controlled by a brain-computer interface to pick and sort monochromatic objects</h3>
+        <p>Interfaces have evolved from punched cards to systems tailored to individual and social needs. This thesis presents an interface designed for people with motor disabilities: a brain-computer interface (BCI) that lets a user control a robotic arm to manipulate and sort single-color objects, pointing toward a future where many more people can operate robotic systems.</p>
+        <ul>
+          <li>Brain-computer interface for users with motor disabilities</li>
+          <li>Robotic arm control for object manipulation</li>
+          <li>Sorting of monochromatic objects</li>
+        </ul>
+        <p class="note">Original title (Spanish): Brazo robótico controlado por medio de una interfaz cerebro-computadora para manipular y organizar objetos monocromáticos. UPIITA – Instituto Politécnico Nacional.</p>
+        <div class="tags"><span>Brain-computer interface</span><span>Robotics</span><span>Assistive technology</span><span>IPN</span></div>
+        <div class="cta"><a class="btn main" href="https://drive.google.com/file/d/1BslNpiDGc78bkwpiBtmrxElPDZvdHs8D/view?usp=sharing" target="_blank" rel="noopener">Read the full thesis (PDF, Spanish)</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--paper)}
+.skills div{padding:20px 18px;border-right:1px solid var(--line)}.skills div:last-child{border-right:0}
+.skills h3{font-size:20px;margin-bottom:8px}.skills p{margin:0 0 14px;color:var(--mute)}
+@media(max-width:760px){.skills{grid-template-columns:1fr}.skills div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <div class="head"><h2>Skills</h2></div>
+  <div class="skills">
+    <div><h3>CAD &amp; mechanical design</h3><p>Parts, assemblies and drawings, including a full 3-DOF robotic arm.</p><div class="tags"><span>SolidWorks</span><span>Autodesk Inventor</span></div></div>
+    <div><h3>Electronics &amp; simulation</h3><p>Circuit design, simulation and system modeling.</p><div class="tags"><span>Multisim</span><span>Proteus</span><span>LiveWire</span><span>MATLAB</span></div></div>
+    <div><h3>Programming</h3><p>Embedded, low-level and hardware description languages.</p><div class="tags"><span>C++</span><span>Arduino</span><span>Assembly</span><span>VHDL</span></div></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1.5px solid var(--ink);background:var(--paper)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+.contact p{margin:0;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+</style>
+<footer class="band" id="contact"><div class="wrap contact">
+  <div><h2>Let's talk</h2><p>Email: bmcuau@gmail.com</p></div>
+  <div class="links">
+    <a class="btn main" href="mailto:bmcuau@gmail.com">Email me</a>
+  </div>
+</div></footer>
+
+</body>
+</html>
